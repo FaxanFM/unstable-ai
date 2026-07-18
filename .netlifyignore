@@ -1,0 +1,5 @@
+# Never include local credentials or Netlify CLI state in deploy uploads.
+.env
+.env.*
+.netlify/
+.git/

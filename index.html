@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080916" />
+    <meta
+      name="description"
+      content="UnstableAI — an unofficial, magical parody interface where every button has ideas."
+    />
+    <title>UnstableAI — Delightfully Unreliable</title>
+    <meta property="og:site_name" content="UnstableAI" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="UnstableAI - Delightfully Unreliable" />
+    <meta property="og:description" content="A magical parody AI workspace with runaway thread dogs, project minigames, tower fusion, fictional heroes, and a 100-wave goblin siege." />
+    <meta property="og:url" content="https://unstable-ai.netlify.app/" />
+    <meta property="og:image" content="https://unstable-ai.netlify.app/unstable-ai-social-card.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:alt" content="UnstableAI, Delightfully Unreliable, on a purple console surrounded by a runaway thread dog, falling letters, a glowing brain, goblins, project folders, electrical plugs, and a giant pink button." />
+    <meta property="og:image:width" content="1731" />
+    <meta property="og:image:height" content="909" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="UnstableAI - Delightfully Unreliable" />
+    <meta name="twitter:description" content="Catch threads. Fuse towers. Survive 100 goblin waves. No data stored - just parody." />
+    <meta name="twitter:image" content="https://unstable-ai.netlify.app/unstable-ai-social-card.png" />
+    <meta name="twitter:image:alt" content="UnstableAI, Delightfully Unreliable, on a purple console surrounded by a runaway thread dog, falling letters, a glowing brain, goblins, project folders, electrical plugs, and a giant pink button." />
+    <link rel="canonical" href="https://unstable-ai.netlify.app/" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./games.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainStage">Skip to the magical workspace</a>
+
+    <canvas id="cosmos" class="cosmos" aria-hidden="true"></canvas>
+    <canvas id="cableCanvas" class="cable-canvas" aria-hidden="true"></canvas>
+    <div class="aurora aurora-one" aria-hidden="true"></div>
+    <div class="aurora aurora-two" aria-hidden="true"></div>
+
+    <div id="appShell" class="app-shell">
+      <header class="topbar fall-piece" data-piece="topbar">
+        <div class="window-controls" aria-label="Extremely unreliable window controls">
+          <button class="window-dot dot-close" type="button" data-window-action="close">
+            <span class="sr-only">Politely ask the window to close</span>
+          </button>
+          <button class="window-dot dot-minimize" type="button" data-window-action="minimize">
+            <span class="sr-only">Minimize into a very small moon</span>
+          </button>
+          <button class="window-dot dot-maximize" type="button" data-window-action="maximize">
+            <span class="sr-only">Maximize the magic</span>
+          </button>
+        </div>
+
+        <button id="backButton" class="back-button" type="button">
+          <span aria-hidden="true">←</span>
+          <span>Back</span>
+        </button>
+
+        <div class="brand-lockup" aria-label="UnstableAI, delightfully unreliable">
+          <span class="brand-orb" aria-hidden="true"><i></i></span>
+          <span class="brand-name">UNSTABLEAI</span>
+          <span class="unstable-badge">delightfully unreliable</span>
+        </div>
+
+        <div class="quantum-area">
+          <div id="modelSwitch" class="model-switch" aria-label="Model switcher that refuses to cooperate">
+            <button class="model-choice is-selected" type="button" data-model="Codex">Codex</button>
+            <button class="model-choice" type="button" data-model="ChatGPT">ChatGPT</button>
+            <span class="switch-glow" aria-hidden="true"></span>
+          </div>
+          <span id="quantumCaption" class="quantum-caption">They are behaving. For now.</span>
+        </div>
+
+        <div class="top-actions">
+          <button id="chaosPassportButton" class="chaos-passport-button" type="button" aria-haspopup="dialog" aria-label="Open Chaos Passport, 0 oddities earned">
+            <span aria-hidden="true">✺</span>
+            <span><strong id="chaosCount">0</strong><small>oddities</small></span>
+          </button>
+          <button id="noticeButton" class="icon-button notice-button" type="button">
+            <span aria-hidden="true">✦</span>
+            <span class="notification-badge">3</span>
+            <span class="sr-only">Open notifications</span>
+          </button>
+          <button id="updateButton" class="update-button" type="button">
+            <span class="update-spark" aria-hidden="true">↻</span>
+            <span>Update suspiciously</span>
+          </button>
+        </div>
+      </header>
+
+      <div class="workspace-shell">
+        <aside id="sidebar" class="sidebar fall-piece" data-piece="sidebar">
+          <button id="hatchThread" class="hatch-button" type="button">
+            <span class="egg-icon" aria-hidden="true">◉</span>
+            <span>Hatch a thread</span>
+            <span class="key-hint">⌘N</span>
+          </button>
+
+          <label class="search-field" for="threadSearch">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              id="threadSearch"
+              type="search"
+              autocomplete="off"
+              placeholder="Search semi-domesticated threads…"
+            />
+            <span id="mothCounter" class="moth-counter" aria-hidden="true"></span>
+          </label>
+
+          <section class="thread-section" aria-labelledby="threadsHeading">
+            <div class="section-heading">
+              <h2 id="threadsHeading">Threads</h2>
+              <button id="threadMore" class="tiny-button" type="button" aria-label="Ask the thread menu for advice">•••</button>
+            </div>
+
+            <div id="threadList" class="thread-list">
+              <article class="thread-slot" data-game="brain" data-search="teach a cloud to file taxes cloud taxes">
+                <button class="thread-main" type="button" data-thread="Teach a cloud to file taxes">
+                  <span class="thread-glyph glyph-cyan" aria-hidden="true">☁</span>
+                  <span class="thread-copy">
+                    <strong>Teach a cloud to file taxes</strong>
+                    <small>It claimed three silver linings</small>
+                  </span>
+                </button>
+                <button class="runaway-dog" type="button" aria-label="Catch and open Teach a cloud to file taxes">
+                  <span class="dog-sprite" aria-hidden="true">
+                    <i class="dog-tail"></i><i class="dog-body"></i><i class="dog-head"></i><i class="dog-ear"></i><i class="dog-eye"></i><i class="dog-leg leg-one"></i><i class="dog-leg leg-two"></i>
+                  </span>
+                  <span class="dog-label">Open</span>
+                </button>
+              </article>
+
+              <article class="thread-slot" data-game="therapy" data-search="make this button emotionally available button feelings">
+                <button class="thread-main" type="button" data-thread="Make this button emotionally available">
+                  <span class="thread-glyph glyph-rose" aria-hidden="true">♡</span>
+                  <span class="thread-copy">
+                    <strong>Make this button emotionally available</strong>
+                    <small>It would rather keep things casual</small>
+                  </span>
+                </button>
+                <button class="runaway-dog" type="button" aria-label="Catch and open Make this button emotionally available">
+                  <span class="dog-sprite dog-rose" aria-hidden="true">
+                    <i class="dog-tail"></i><i class="dog-body"></i><i class="dog-head"></i><i class="dog-ear"></i><i class="dog-eye"></i><i class="dog-leg leg-one"></i><i class="dog-leg leg-two"></i>
+                  </span>
+                  <span class="dog-label">Open</span>
+                </button>
+              </article>
+
+              <article class="thread-slot" data-game="goblin" data-search="summon a production build code deploy production goblins tower defense 100 waves heroes">
+                <button class="thread-main" type="button" data-thread="Summon a production build">
+                  <span class="thread-glyph glyph-gold" aria-hidden="true">⚗</span>
+                  <span class="thread-copy">
+                    <strong>Summon a production build</strong>
+                    <small>Circle of salt still compiling</small>
+                  </span>
+                </button>
+                <button class="runaway-dog" type="button" aria-label="Catch and open Summon a production build">
+                  <span class="dog-sprite dog-gold" aria-hidden="true">
+                    <i class="dog-tail"></i><i class="dog-body"></i><i class="dog-head"></i><i class="dog-ear"></i><i class="dog-eye"></i><i class="dog-leg leg-one"></i><i class="dog-leg leg-two"></i>
+                  </span>
+                  <span class="dog-label">Open</span>
+                </button>
+              </article>
+
+              <article class="thread-slot" data-game="specificity" data-search="ask css where it was last night css mystery">
+                <button class="thread-main" type="button" data-thread="Ask CSS where it was last night">
+                  <span class="thread-glyph glyph-violet" aria-hidden="true">⌁</span>
+                  <span class="thread-copy">
+                    <strong>Ask CSS where it was last night</strong>
+                    <small>Its alibi does not cascade</small>
+                  </span>
+                </button>
+                <button class="runaway-dog" type="button" aria-label="Catch and open Ask CSS where it was last night">
+                  <span class="dog-sprite dog-violet" aria-hidden="true">
+                    <i class="dog-tail"></i><i class="dog-body"></i><i class="dog-head"></i><i class="dog-ear"></i><i class="dog-eye"></i><i class="dog-leg leg-one"></i><i class="dog-leg leg-two"></i>
+                  </span>
+                  <span class="dog-label">Open</span>
+                </button>
+              </article>
+            </div>
+            <p id="emptySearch" class="empty-search" hidden>No matches. Found three moths and a receipt from 2019.</p>
+          </section>
+
+          <nav class="primary-nav" aria-label="Main parody navigation">
+            <button class="nav-item is-active" type="button" data-view="home" aria-current="page">
+              <span aria-hidden="true">✦</span><span>Sanctum</span><small>home-ish</small>
+            </button>
+            <button class="nav-item" type="button" data-view="projects">
+              <span aria-hidden="true">◫</span><span>Projects</span><small>4 orbiting</small>
+            </button>
+            <button class="nav-item" type="button" data-view="plugins">
+              <span aria-hidden="true">ϟ</span><span>Plugipedia</span><small>9 plugs</small>
+            </button>
+            <button class="nav-item" type="button" data-view="profile">
+              <span aria-hidden="true">☻</span><span>Profile</span><small>probably you</small>
+            </button>
+          </nav>
+
+          <div class="sidebar-bottom">
+            <button id="archiveButton" class="utility-button" type="button"><span aria-hidden="true">♧</span> Ghost archive</button>
+            <button id="settingsButton" class="utility-button" type="button"><span aria-hidden="true">⚙</span> Calibrations</button>
+            <button id="helpButton" class="utility-button" type="button"><span aria-hidden="true">?</span> Summon help</button>
+          </div>
+        </aside>
+
+        <main id="mainStage" class="main-stage fall-piece" data-piece="main">
+          <section id="homeView" class="view is-active" data-view-panel="home" aria-labelledby="homeTitle">
+            <div class="hero-orbit" aria-hidden="true">
+              <i class="hero-moon"></i><i class="orbit-dot dot-a"></i><i class="orbit-dot dot-b"></i>
+            </div>
+            <div class="hero-copy">
+              <div class="eyebrow"><span class="live-dot"></span> Delight mode is irresponsibly enabled</div>
+              <h1 id="homeTitle">What shall we make<br /><span>impossible today?</span></h1>
+              <p>Welcome back, mysterious operator. The interface has developed instincts, but morale is excellent.</p>
+            </div>
+
+            <form id="spellComposer" class="spell-composer">
+              <div class="composer-aura" aria-hidden="true"></div>
+              <label class="sr-only" for="spellPrompt">Ask Codex to do something mildly impossible</label>
+              <textarea id="spellPrompt" rows="3" placeholder="Ask Codex to do something mildly impossible…"></textarea>
+              <div class="composer-footer">
+                <div class="composer-tools">
+                  <button id="attachButton" class="composer-tool" type="button" aria-label="Attach a small prophecy">＋</button>
+                  <button id="wandButton" class="composer-tool" type="button" aria-label="Wave the formatting wand">⌁</button>
+                  <span class="mode-chip">Local · mostly</span>
+                </div>
+                <button id="castButton" class="cast-button" type="submit"><span>Cast</span><i aria-hidden="true">➤</i></button>
+              </div>
+            </form>
+
+            <div id="spellReply" class="spell-reply" role="status" aria-live="polite" hidden></div>
+
+            <section class="mischief-grid" aria-labelledby="mischiefHeading">
+              <div class="section-title-row">
+                <div>
+                  <span class="kicker">LIVE ENCHANTMENTS</span>
+                  <h2 id="mischiefHeading">Everything is almost under control</h2>
+                </div>
+                <button id="shuffleMagic" class="soft-button" type="button">Shuffle reality</button>
+              </div>
+
+              <button class="magic-card card-runaway" type="button" data-magic="runaway">
+                <span class="card-icon" aria-hidden="true">🐾</span>
+                <span class="card-copy"><small>THREAD TEMPERAMENT</small><strong>Zoomies detected</strong><em>Catch probability: optimistic</em></span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="magic-card card-reality" type="button" data-magic="reality">
+                <span class="card-icon reality-icon" aria-hidden="true">◌</span>
+                <span class="card-copy"><small>REALITY LATENCY</small><strong>3.7 moonbeams</strong><em>Within acceptable prophecy</em></span>
+                <span class="card-meter" aria-hidden="true"><i></i></span>
+              </button>
+              <button class="magic-card card-button" type="button" data-magic="button">
+                <span class="card-icon" aria-hidden="true">☄</span>
+                <span class="card-copy"><small>BUTTON MIGRATION</small><strong>North by northwest</strong><em>Last seen near Settings</em></span>
+                <span class="card-arrow" aria-hidden="true">↗</span>
+              </button>
+              <button class="magic-card card-goblins" type="button" data-magic="goblins">
+                <span class="card-icon" aria-hidden="true">♜</span>
+                <span class="card-copy"><small>100-WAVE GOBLIN ACTIVITY</small><strong>Catastrophically organized</strong><em>Walls, heroes, tower fusion, and one thousand pursuers</em></span>
+                <span class="card-arrow" aria-hidden="true">⚑</span>
+              </button>
+            </section>
+          </section>
+
+          <section id="projectsView" class="view" data-view-panel="projects" aria-labelledby="projectsTitle" hidden>
+            <header class="view-header">
+              <div>
+                <span class="kicker">CELESTIAL TERRARIUMS</span>
+                <h1 id="projectsTitle">Projects in orbit</h1>
+                <p>Each folder contains a tiny weather system and at least one unresolved metaphor.</p>
+              </div>
+              <div class="project-header-actions">
+                <button id="startGoblinSiege" class="soft-button goblin-alarm-button" type="button">⚑ 100-wave Goblin drill</button>
+                <button id="newProjectButton" class="glow-button" type="button">＋ Discover a project</button>
+              </div>
+            </header>
+
+            <div id="projectGrid" class="project-grid">
+              <button class="project-card project-moon" type="button" data-project-key="moon" data-project="Operation Moon Spreadsheet" data-lore="A lunar workbook with seventeen tabs, all named FINAL_final_v2." aria-haspopup="dialog">
+                <span class="folder-world" aria-hidden="true"><i class="folder-back"></i><i class="planet planet-one"></i><i class="planet planet-two"></i><i class="orbit-ring"></i><i class="folder-front"></i></span>
+                <span class="project-copy"><small>SPREADSHEETS · TIDALLY LOCKED</small><strong>Operation Moon Spreadsheet</strong><em>12 files · 3 small eclipses</em></span>
+              </button>
+              <button class="project-card project-button" type="button" data-project-key="button" data-project="The Very Important Button" data-lore="It has one job, an executive title, and a tiny corner office." aria-haspopup="dialog">
+                <span class="folder-world" aria-hidden="true"><i class="folder-back"></i><i class="planet planet-one"></i><i class="planet planet-two"></i><i class="orbit-ring"></i><i class="folder-front"></i></span>
+                <span class="project-copy"><small>INTERFACE · UNIONIZED</small><strong>The Very Important Button</strong><em>8 files · asks for Mondays off</em></span>
+              </button>
+              <button class="project-card project-garden" type="button" data-project-key="garden" data-project="Garden of Forking Prompts" data-lore="Every path leads to a slightly more specific path. Bring snacks." aria-haspopup="dialog">
+                <span class="folder-world" aria-hidden="true"><i class="folder-back"></i><i class="planet planet-one"></i><i class="planet planet-two"></i><i class="orbit-ring"></i><i class="folder-front"></i></span>
+                <span class="project-copy"><small>RESEARCH · PHOTOSYNTHETIC</small><strong>Garden of Forking Prompts</strong><em>31 branches · freshly watered</em></span>
+              </button>
+              <button class="project-card project-haunted" type="button" data-project-key="haunted" data-project="Definitely Not Haunted" data-lore="The README whispers, but only constructive feedback." aria-haspopup="dialog">
+                <span class="folder-world" aria-hidden="true"><i class="folder-back"></i><i class="planet planet-one"></i><i class="planet planet-two"></i><i class="orbit-ring"></i><i class="folder-front"></i></span>
+                <span class="project-copy"><small>ARCHIVE · PERFECTLY NORMAL</small><strong>Definitely Not Haunted</strong><em>404 files · one friendly ghost</em></span>
+              </button>
+            </div>
+
+            <section class="goblin-annex" aria-labelledby="goblinAnnexTitle">
+              <span class="goblin-annex-icon" aria-hidden="true">♜</span>
+              <div>
+                <span class="kicker">UNAPPROVED BUSINESS CONTINUITY</span>
+                <h2 id="goblinAnnexTitle">The 100-Wave Office Goblin Containment Plan</h2>
+                <p>Build walls, fuse towers, command four fictional heroes, and survive Jason's one-thousand-goblin inbox incident.</p>
+              </div>
+              <div class="goblin-annex-readout" aria-label="Goblin containment status">
+                <span><i></i> containment: decorative</span>
+                <small>100 waves · 10 chapters · zero telemetry</small>
+              </div>
+            </section>
+
+            <aside id="projectPostcard" class="project-postcard" aria-live="polite">
+              <span aria-hidden="true">✦</span>
+              <p>Select a folder to enter its tiny, completely unproductive laboratory.</p>
+            </aside>
+          </section>
+
+          <section id="pluginsView" class="view" data-view-panel="plugins" aria-labelledby="pluginsTitle" hidden>
+            <header class="view-header plug-header">
+              <div>
+                <span class="kicker">THE FREE ENCYCLOPEDIA OF THINGS WITH PRONGS</span>
+                <h1 id="pluginsTitle">Plugipedia</h1>
+                <p>Select a plug, then connect it to something. Expertise is neither required nor detected.</p>
+              </div>
+              <div id="powerReadout" class="power-readout"><i></i><span>0% enchanted</span></div>
+            </header>
+
+            <div class="plug-layout">
+              <section class="plug-catalog" aria-labelledby="catalogTitle">
+                <div class="section-title-row compact">
+                  <div><span class="kicker">THE COLLECTION</span><h2 id="catalogTitle">Choose your champion</h2></div>
+                  <label class="mini-search" for="plugSearch"><span aria-hidden="true">⌕</span><input id="plugSearch" type="search" placeholder="Find a plug…" /></label>
+                </div>
+                <div id="plugGrid" class="plug-grid">
+                  <button class="plug-card" type="button" data-plug="Type A" data-search="type a north america flat prongs">
+                    <span class="plug-visual plug-a" aria-hidden="true"><i class="plug-core"></i><i class="prong p1"></i><i class="prong p2"></i><i class="cord"></i></span>
+                    <span><strong>Type A</strong><small>Flat-footed optimist</small><em>Natural habitat: wall</em></span>
+                  </button>
+                  <button class="plug-card" type="button" data-plug="Type C" data-search="type c euro round prongs">
+                    <span class="plug-visual plug-c" aria-hidden="true"><i class="plug-core"></i><i class="prong p1"></i><i class="prong p2"></i><i class="cord"></i></span>
+                    <span><strong>Type C</strong><small>Continental sophisticate</small><em>Travels with confidence</em></span>
+                  </button>
+                  <button class="plug-card" type="button" data-plug="Type G" data-search="type g uk british three prongs">
+                    <span class="plug-visual plug-g" aria-hidden="true"><i class="plug-core"></i><i class="prong p1"></i><i class="prong p2"></i><i class="prong p3"></i><i class="cord"></i></span>
+                    <span><strong>Type G</strong><small>Formal three-pronger</small><em>Drinks tea at 230 volts</em></span>
+                  </button>
+                  <button class="plug-card" type="button" data-plug="USB-C" data-search="usb c reversible tiny modern">
+                    <span class="plug-visual plug-usb" aria-hidden="true"><i class="plug-core"></i><i class="prong p1"></i><i class="cord"></i></span>
+                    <span><strong>USB-C</strong><small>Reversible celebrity</small><em>Somehow still upside down</em></span>
+                  </button>
+                  <button class="plug-card" type="button" data-plug="HDMI" data-search="hdmi video television display">
+                    <span class="plug-visual plug-hdmi" aria-hidden="true"><i class="plug-core"></i><i class="prong p1"></i><i class="cord"></i></span>
+                    <span><strong>HDMI</strong><small>Bearer of moving pictures</small><em>Hibernates behind televisions</em></span>
+                  </button>
+                  <button class="plug-card" type="button" data-plug="XLR" data-search="xlr microphone audio stage">
+                    <span class="plug-visual plug-xlr" aria-hidden="true"><i class="plug-core"></i><i class="prong p1"></i><i class="prong p2"></i><i class="prong p3"></i><i class="cord"></i></span>
+                    <span><strong>XLR</strong><small>Stage whisper specialist</small><em>+12 charisma near microphones</em></span>
+                  </button>
+                  <button class="plug-card" type="button" data-plug="Quarter-inch jack" data-search="quarter inch jack audio guitar">
+                    <span class="plug-visual plug-jack" aria-hidden="true"><i class="plug-core"></i><i class="prong p1"></i><i class="cord"></i></span>
+                    <span><strong>¼-inch jack</strong><small>Rock-and-roll wand</small><em>Pairs well with capes</em></span>
+                  </button>
+                  <button class="plug-card" type="button" data-plug="Banana plug" data-search="banana plug speaker yellow fruit">
+                    <span class="plug-visual plug-banana" aria-hidden="true"><i class="plug-core"></i><i class="prong p1"></i><i class="cord"></i></span>
+                    <span><strong>Banana plug</strong><small>Not technically lunch</small><em>Peel resistance: excellent</em></span>
+                  </button>
+                  <button class="plug-card cosmic-plug" type="button" data-plug="Cosmic adapter" data-search="cosmic adapter mystery stars impossible">
+                    <span class="plug-visual plug-cosmic" aria-hidden="true"><i class="plug-core"></i><i class="prong p1"></i><i class="prong p2"></i><i class="prong p3"></i><i class="cord"></i></span>
+                    <span><strong>Cosmic adapter</strong><small>Fits every bad decision</small><em>Warranty void in this dimension</em></span>
+                  </button>
+                </div>
+              </section>
+
+              <section class="socket-lab" aria-labelledby="socketTitle">
+                <div><span class="kicker">EXPERIMENTAL BENCH</span><h2 id="socketTitle">What shall we power?</h2></div>
+                <article id="plugArticle" class="plug-article" aria-live="polite">
+                  <div class="plug-article-heading">
+                    <span>FROM PLUGIPEDIA, THE FREE ENCYCLOPEDIA</span>
+                    <i id="plugArticleStatus">featured article</i>
+                  </div>
+                  <h3 id="plugArticleTitle">Electrical plug</h3>
+                  <p id="plugArticleIntro">A small migratory device that carries electricity from a wall to something that hums, glows, toasts, or needs charging again already.</p>
+                  <dl>
+                    <div><dt>Origin</dt><dd id="plugOrigin">Somewhere near an optimistic socket</dd></div>
+                    <div><dt>Habitat</dt><dd id="plugHabitat">Behind furniture</dd></div>
+                    <div><dt>Temperament</dt><dd id="plugTemperament">Conductive, grounded-ish</dd></div>
+                    <div><dt>Commonly confused with</dt><dd id="plugConfusion">A tiny metal fork with career goals</dd></div>
+                  </dl>
+                </article>
+                <p id="plugInstruction" class="plug-instruction">Select a plug from the encyclopedia.</p>
+                <div class="socket-grid">
+                  <button class="socket-target" type="button" data-socket="Toaster" data-reaction="toast"><span aria-hidden="true">▤</span><strong>Toaster</strong><small>Crumb-based computing</small></button>
+                  <button class="socket-target" type="button" data-socket="Lamp" data-reaction="lamp"><span aria-hidden="true">♧</span><strong>Lamp</strong><small>A domesticated sun</small></button>
+                  <button class="socket-target" type="button" data-socket="Synthesizer" data-reaction="synth"><span aria-hidden="true">▥</span><strong>Synthesizer</strong><small>Beeps with tenure</small></button>
+                  <button class="socket-target moon-socket" type="button" data-socket="Tiny moon" data-reaction="moon"><span aria-hidden="true">◐</span><strong>Tiny moon</strong><small>Needs a little charge</small></button>
+                  <button class="socket-target" type="button" data-socket="Emotional-support kettle" data-reaction="kettle"><span aria-hidden="true">♨</span><strong>Support kettle</strong><small>Listens without boiling over</small></button>
+                  <button class="socket-target" type="button" data-socket="The internet" data-reaction="internet"><span aria-hidden="true">☁</span><strong>The internet</strong><small>Have you tried unplugging it?</small></button>
+                </div>
+                <div id="labMessage" class="lab-message" role="status" aria-live="polite">The lab is insured for wonder, not accuracy.</div>
+              </section>
+            </div>
+          </section>
+
+          <section id="profileView" class="view" data-view-panel="profile" aria-labelledby="profileTitle" hidden>
+            <header class="view-header">
+              <div>
+                <span class="kicker">CHARACTER SHEET · LEVEL QUESTIONABLE</span>
+                <h1 id="profileTitle">Probably you</h1>
+                <p>Your profile has been reading fantasy novels and now insists on attributes.</p>
+              </div>
+              <button id="dramaticEntrance" class="glow-button" type="button">✦ Dramatic entrance</button>
+            </header>
+
+            <div class="profile-layout">
+              <section class="identity-card">
+                <div id="familiar" class="familiar" tabindex="0" role="button" aria-label="A magical familiar. Activate to change its hat.">
+                  <div id="familiarHat" class="familiar-hat">✦</div>
+                  <div class="familiar-ear ear-left"></div><div class="familiar-ear ear-right"></div>
+                  <div class="familiar-face">
+                    <i class="familiar-eye eye-left"><b></b></i><i class="familiar-eye eye-right"><b></b></i><i class="familiar-smile"></i>
+                  </div>
+                  <div class="aura-ring ring-one"></div><div class="aura-ring ring-two"></div>
+                </div>
+                <div class="identity-copy">
+                  <span class="status-pill"><i></i><span id="profileStatus">Mysteriously available</span></span>
+                  <h2 id="profileName">Operator of Delicate Buttons</h2>
+                  <p id="profileBio">Collector of tabs, untangler of divs, sworn friend to every loading spinner.</p>
+                  <button id="bioButton" class="soft-button" type="button">Rewrite my legend</button>
+                </div>
+              </section>
+
+              <section class="stats-card" aria-labelledby="statsTitle">
+                <div class="section-title-row compact"><div><span class="kicker">CURRENT BUILD</span><h2 id="statsTitle">Suspiciously specific stats</h2></div><button id="rerollStats" class="dice-button" type="button" aria-label="Re-roll destiny">⚄</button></div>
+                <dl id="profileStats" class="stat-list">
+                  <div><dt>Undo spells</dt><dd data-stat="undo">99</dd></div>
+                  <div><dt>Production courage</dt><dd data-stat="courage">4</dd></div>
+                  <div><dt>Tabs open</dt><dd data-stat="tabs">unknowable</dd></div>
+                  <div><dt>Bugs adopted</dt><dd data-stat="bugs">12</dd></div>
+                  <div><dt>Moon alignment</dt><dd data-stat="moon">excellent</dd></div>
+                </dl>
+              </section>
+
+              <section id="accountPrankCard" class="account-prank-card" aria-labelledby="passwordTitle">
+                <div class="password-generator">
+                  <span class="kicker">SECURITY THEATER · ZERO ACTUAL AUTH</span>
+                  <h2 id="passwordTitle">Random password generator</h2>
+                  <p>Creates one excellent fake password, then confidently logs you into the wrong fictional parody account.</p>
+                  <div class="password-output-row">
+                    <output id="fakePassword" aria-live="polite">••••-••••-••••-••</output>
+                    <button id="generatePassword" class="password-button" type="button">
+                      <span aria-hidden="true">⚿</span>
+                      <strong>Generate random password</strong>
+                    </button>
+                  </div>
+                  <div class="entropy-row">
+                    <span><i></i> Local-only nonsense</span>
+                    <span>No password is saved</span>
+                  </div>
+                </div>
+
+                <div id="accountEventPanel" class="account-event-panel">
+                  <div class="account-event-header">
+                    <span id="accountAvatar" class="account-avatar" aria-hidden="true">?</span>
+                    <span class="account-event-title">
+                      <small>PARODY ACCOUNT ROUTER</small>
+                      <strong id="accountGreeting">No one is logged in</strong>
+                    </span>
+                    <span id="accountBadge" class="account-badge">fiction only</span>
+                  </div>
+                  <div id="accountEventStream" class="account-event-stream" role="status" aria-live="polite">
+                    <article class="account-event-line is-idle">
+                      <span aria-hidden="true">○</span>
+                      <p><strong>Identity routing idle</strong><small>Generate a fake password to misplace your identity.</small></p>
+                    </article>
+                  </div>
+
+                  <div id="tiboResetZone" class="tibo-reset-zone" hidden>
+                    <div class="reset-usage-row">
+                      <span>COMMUNITY USAGE</span>
+                      <strong id="resetUsageLabel">1%</strong>
+                    </div>
+                    <div class="reset-usage-meter" aria-hidden="true"><i id="resetUsageFill"></i></div>
+                    <button id="tiboResetButton" class="tibo-reset-button" type="button">
+                      <span class="reset-button-rings" aria-hidden="true"></span>
+                      <strong>RESET<br />EVERYONE</strong>
+                      <small>they barely started</small>
+                    </button>
+                    <div id="samMessage" class="sam-message" aria-live="polite">
+                      <span aria-hidden="true">S</span>
+                      <p><strong>Sam · fictional parody chat</strong><small>Please do not press the enormous button.</small></p>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="profile-parody-note"><strong>Parody mode:</strong> these are fictional interfaces and invented jokes based on public professional themes. No real OpenAI account, password, inbox, message, or private data is accessed or represented.</p>
+              </section>
+
+              <section class="mood-card">
+                <span class="kicker">INTERFACE FAMILIAR MOOD</span>
+                <h2>How should the magic feel?</h2>
+                <div class="mood-options" role="group" aria-label="Magical mood">
+                  <button type="button" data-mood="cozy">Cozy</button>
+                  <button class="is-selected" type="button" data-mood="cosmic">Cosmic</button>
+                  <button type="button" data-mood="feral">Feral</button>
+                </div>
+                <p id="moodDescription">Cosmic: every border has seen the beginning of time.</p>
+              </section>
+            </div>
+          </section>
+
+          <footer class="parody-footer">
+            <span><i></i> Unofficial parody · no operating systems were harmed</span>
+            <div class="footer-actions">
+              <button id="footerStatus" type="button">Everything is almost fine</button>
+              <button id="legalButton" class="legal-button" type="button" aria-haspopup="dialog">Privacy &amp; terms</button>
+            </div>
+          </footer>
+        </main>
+      </div>
+
+      <nav class="mobile-nav" aria-label="Mobile parody navigation">
+        <button class="mobile-nav-item is-active" type="button" data-view="home" aria-current="page"><span>✦</span><small>Sanctum</small></button>
+        <button class="mobile-nav-item" type="button" data-view="projects"><span>◫</span><small>Projects</small></button>
+        <button class="mobile-nav-item" type="button" data-view="plugins"><span>ϟ</span><small>Plugs</small></button>
+        <button class="mobile-nav-item" type="button" data-view="profile"><span>☻</span><small>Profile</small></button>
+      </nav>
+    </div>
+
+    <div id="fallingSky" class="falling-sky" role="alertdialog" aria-modal="true" aria-labelledby="fallingTitle" aria-describedby="fallingDescription" hidden aria-hidden="true">
+      <div class="fall-moon" aria-hidden="true"></div>
+      <div class="fall-copy">
+        <span>UPDATE 99.∞</span>
+        <strong id="fallingTitle">Gravity dependency detected.</strong>
+        <small id="fallingDescription">The interface is leaving without saying goodbye.</small>
+      </div>
+      <button id="cancelUpdate" class="cancel-update" type="button">
+        <span aria-hidden="true">↟</span>
+        <strong>Cancel update</strong>
+        <small>before gravity finishes</small>
+      </button>
+      <div id="fallDebris" class="fall-debris" aria-hidden="true"></div>
+    </div>
+
+    <dialog id="uninstallDialog" class="magic-dialog" aria-labelledby="uninstallTitle">
+      <form method="dialog">
+        <div class="dialog-sigil" aria-hidden="true">⊞</div>
+        <span class="dialog-kicker">A TOTALLY LEGITIMATE SYSTEM QUESTION</span>
+        <h2 id="uninstallTitle">Are you sure you want to uninstall Windows?</h2>
+        <p>No, obviously. This is a joke. Nothing on your computer will change. Even the calculator is safe.</p>
+        <div id="uninstallProgress" class="uninstall-progress" hidden>
+          <i></i><span>Teaching folders to fly…</span>
+        </div>
+        <div class="dialog-actions">
+          <button class="dialog-secondary" value="keep" type="submit">Keep Windows, thanks</button>
+          <button id="pretendUninstall" class="dialog-primary" value="pretend" type="button">Yes, but make it pretend</button>
+        </div>
+        <small class="dialog-footnote">Back remains emotionally unavailable.</small>
+      </form>
+    </dialog>
+
+    <dialog id="legalDialog" class="magic-dialog legal-dialog" aria-labelledby="legalTitle">
+      <form method="dialog">
+        <span class="dialog-kicker">PRIVACY AND TERMS NOTICE</span>
+        <h2 id="legalTitle">Privacy and terms</h2>
+        <div class="legal-copy">
+          <section>
+            <h3>Privacy notice</h3>
+            <p>The UnstableAI client does not create accounts, request credentials, set cookies, use analytics or tracking pixels, store browser data, or send app-initiated requests to APIs or third parties.</p>
+            <p>Text entered into the demo is handled only by JavaScript in the current page to display predefined local responses. Session game state exists only in memory and clears when the page reloads or the tab closes.</p>
+            <p>Netlify hosts the static site and may process ordinary connection, access, security, and abuse-prevention data to deliver and protect the service.</p>
+          </section>
+          <section>
+            <h3>Terms and parody notice</h3>
+            <p>UnstableAI is an unofficial parody and is not affiliated with or endorsed by OpenAI. Product names and public professional references identify the subjects of parody and commentary.</p>
+            <p>The site is provided for entertainment only. It does not provide AI services, authentication, software updates, operating-system controls, or professional advice.</p>
+            <p>Do not submit sensitive information or rely on simulated profiles, messages, metrics, alerts, or controls. Third-party names and trademarks belong to their respective owners.</p>
+          </section>
+        </div>
+        <div class="dialog-actions">
+          <button class="dialog-primary" value="close" type="submit">Close notice</button>
+        </div>
+        <small class="dialog-footnote">Effective July 18, 2026.</small>
+      </form>
+    </dialog>
+
+    <dialog id="settingsDialog" class="magic-dialog settings-dialog" aria-labelledby="settingsTitle">
+      <form method="dialog">
+        <div class="dialog-sigil" aria-hidden="true">⚙</div>
+        <span class="dialog-kicker">CALIBRATIONS</span>
+        <h2 id="settingsTitle">Reality preferences</h2>
+        <p>Changes are saved directly to the current vibe.</p>
+        <label class="toggle-row"><span><strong>Moonlight</strong><small>Extra glow on emotionally complex corners</small></span><input id="moonlightToggle" type="checkbox" checked /><i></i></label>
+        <label class="toggle-row"><span><strong>Stable-ish gravity</strong><small>Recommended by nine out of ten sidebars</small></span><input id="gravityToggle" type="checkbox" checked /><i></i></label>
+        <label class="toggle-row"><span><strong>Excessive reverence</strong><small>Makes ordinary clicks feel historically important</small></span><input id="reverenceToggle" type="checkbox" /><i></i></label>
+        <div class="dialog-actions"><button class="dialog-primary" value="done" type="submit">Seal the enchantment</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="helpDialog" class="magic-dialog help-dialog" aria-labelledby="helpTitle">
+      <form method="dialog">
+        <div class="dialog-sigil help-sigil" aria-hidden="true">?</div>
+        <span class="dialog-kicker">A SMALL, UNIONIZED ORACLE</span>
+        <h2 id="helpTitle">How to operate the impossible</h2>
+        <ul>
+          <li>Approach thread buttons calmly. They can smell ambition.</li>
+          <li>Never update while gravity is unsupervised.</li>
+          <li>All plugs fit the cosmic adapter if you believe irresponsibly.</li>
+          <li>Keyboard users are protected by an ancient accessibility treaty.</li>
+        </ul>
+        <div class="dialog-actions"><button class="dialog-primary" value="thanks" type="submit">Thank the oracle</button></div>
+      </form>
+    </dialog>
+
+    <dialog id="chaosPassportDialog" class="magic-dialog chaos-passport-dialog" aria-labelledby="chaosPassportTitle">
+      <form method="dialog">
+        <div class="dialog-sigil" aria-hidden="true">✺</div>
+        <span class="dialog-kicker">SESSION-ONLY CHAOS PASSPORT</span>
+        <h2 id="chaosPassportTitle">Certified oddities</h2>
+        <p>Badges evaporate when this tab closes. Like a dream, or a very prudent privacy policy.</p>
+        <div id="chaosBadges" class="chaos-badges">
+          <span class="empty-chaos-badge">No oddities certified yet. Catch a thread dog and make a questionable choice.</span>
+        </div>
+        <div class="dialog-actions"><button class="dialog-primary" value="done" type="submit">Stamp passport locally</button></div>
+        <small class="dialog-footnote">No account · no storage · no telemetry · just stickers</small>
+      </form>
+    </dialog>
+
+    <dialog id="threadArcadeDialog" class="experience-dialog thread-arcade-dialog" aria-labelledby="threadGameTitle">
+      <div class="experience-shell">
+        <header class="experience-header">
+          <div class="experience-heading">
+            <span id="threadGameKicker" class="dialog-kicker">THREAD ARCADE</span>
+            <h2 id="threadGameTitle">Context has experienced gravity</h2>
+            <p id="threadGameCopy">Recover the meaning before it develops a subscription model.</p>
+          </div>
+          <button id="threadGameExit" class="experience-close" type="button"><span aria-hidden="true">×</span><span class="sr-only">Close thread arcade</span></button>
+        </header>
+        <div id="threadGameHud" class="experience-hud" aria-label="Minigame progress"></div>
+        <div id="threadGameArena" class="thread-game-arena" tabindex="-1"></div>
+        <footer class="experience-footer">
+          <p id="threadGameStatus" role="status" aria-live="polite">The alphabet is putting on tiny helmets.</p>
+          <div class="experience-actions">
+            <button id="threadGameAssist" class="dialog-secondary" type="button">Invoke accessibility treaty</button>
+            <button id="threadGameRestart" class="dialog-secondary" type="button">Restart nonsense</button>
+          </div>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog id="projectLabDialog" class="experience-dialog project-lab-dialog" aria-labelledby="projectLabTitle">
+      <div class="experience-shell">
+        <header class="experience-header">
+          <div class="experience-heading">
+            <span id="projectLabKicker" class="dialog-kicker">PROJECT LAB · ZERO DELIVERABLES</span>
+            <h2 id="projectLabTitle">Project anomaly</h2>
+            <p id="projectLabCopy">This folder contains weather and one unresolved metaphor.</p>
+          </div>
+          <button id="projectLabExit" class="experience-close" type="button"><span aria-hidden="true">×</span><span class="sr-only">Close project lab</span></button>
+        </header>
+        <div id="projectLabStage" class="project-lab-stage" tabindex="-1"></div>
+        <footer class="experience-footer">
+          <p id="projectLabStatus" role="status" aria-live="polite">Ceremonial productivity: 0%.</p>
+          <div class="experience-actions">
+            <button id="projectLabRestart" class="dialog-secondary" type="button">Reset experiment</button>
+          </div>
+        </footer>
+      </div>
+    </dialog>
+
+    <dialog id="goblinSiegeDialog" class="goblin-siege-dialog" aria-labelledby="siegeTitle" aria-describedby="siegeInstructions">
+      <div class="siege-shell">
+        <header class="siege-header">
+          <div class="siege-title-block">
+            <span class="dialog-kicker">100-WAVE GOBLIN-DRIVEN DEVELOPMENT</span>
+            <h2 id="siegeTitle">Defend the featureless roadmap forever</h2>
+            <p>Build walls. Fuse towers. Lead the fictional squad. Keep Tibo away from Reset.</p>
+          </div>
+          <div class="siege-hud" role="group" aria-label="Siege status">
+            <span>WAVE <strong id="siegeWave">1 / 100</strong></span>
+            <span>CHAPTER <strong id="siegeChapter">1 / 10</strong></span>
+            <span>ENEMIES <strong id="siegeEnemies">0</strong></span>
+            <span>OFFICE <strong id="siegeIntegrity">100%</strong></span>
+            <span>TOKENS <strong id="siegeScraps">160</strong></span>
+            <span>HORDE <strong id="siegeHorde">-</strong></span>
+            <span>SQUAD <strong id="siegeSquadResolve">100%</strong></span>
+          </div>
+          <div class="siege-header-actions">
+            <button id="siegeSpeed" class="siege-utility" type="button" aria-label="Change battle speed">Speed 1x</button>
+            <button id="siegeAuto" class="siege-utility" type="button" aria-pressed="false">Auto waves: off</button>
+            <button id="siegePause" class="siege-utility" type="button">Pause panic</button>
+            <button id="siegeExit" class="siege-utility" type="button">Restore reality</button>
+          </div>
+        </header>
+
+        <section class="siege-command-strip" aria-labelledby="siegeSquadTitle">
+          <div class="siege-guide">
+            <span id="siegeSquadTitle" class="kicker">FICTIONAL PARODY SQUAD</span>
+            <p id="siegeHeroGuide"><strong>Sam:</strong> We have one hundred waves, ten chapters, and a perfectly normal leadership situation.</p>
+            <small id="siegeSquadDisclaimer">Invented characters and dialogue for parody. Not claims about real people or events.</small>
+          </div>
+          <div id="siegeHeroRoster" class="siege-hero-roster" role="group" aria-label="Fictional parody hero abilities">
+            <button type="button" data-hero="sam" aria-describedby="siegeSquadDisclaimer"><span aria-hidden="true">S</span><strong>Sam</strong><small data-hero-status>Rally ready</small></button>
+            <button type="button" data-hero="andrew" aria-describedby="siegeSquadDisclaimer"><span aria-hidden="true">A</span><strong>Andrew</strong><small data-hero-status>Prompt barrage ready</small></button>
+            <button type="button" data-hero="jason" aria-describedby="siegeSquadDisclaimer"><span aria-hidden="true">J</span><strong>Jason</strong><small data-hero-status>Inbox sprint ready</small></button>
+            <button type="button" data-hero="tibo" aria-describedby="siegeSquadDisclaimer"><span aria-hidden="true">T</span><strong>Tibo</strong><small data-hero-status>Nowhere near Reset</small></button>
+          </div>
+          <progress id="siegeCampaignProgress" class="siege-campaign-progress" max="100" value="0" aria-label="Campaign progress, wave 0 of 100"></progress>
+        </section>
+
+        <div class="siege-layout">
+          <div class="siege-field-viewport" role="region" tabindex="0" aria-label="Scrollable goblin battlefield" aria-describedby="siegeInstructions">
+            <section class="siege-field" aria-label="Goblin battlefield">
+              <div class="siege-target target-threads"><span aria-hidden="true">🐕</span><strong>Thread kennel</strong><small>lane <b id="siegeThreadsHealth">100%</b></small></div>
+              <div class="siege-target target-projects"><span aria-hidden="true">◫</span><strong>Project vault</strong><small>lane <b id="siegeProjectsHealth">100%</b></small></div>
+              <div class="siege-target target-controls"><span aria-hidden="true">↻</span><strong>Button cabinet</strong><small>lane <b id="siegeControlsHealth">100%</b></small></div>
+              <canvas id="siegeHordeCanvas" class="siege-horde-canvas" width="1200" height="700" aria-hidden="true"></canvas>
+              <div id="siegeGrid" class="siege-grid" role="group" aria-label="Defense placement grid" aria-describedby="siegeInstructions"></div>
+              <div id="siegeEntities" class="siege-entities" aria-hidden="true"></div>
+              <div id="siegeMapHeroes" class="siege-map-heroes" role="group" aria-label="Clickable fictional squad, the last line of defense">
+                <button class="siege-map-hero hero-jason" type="button" data-map-hero="jason" aria-expanded="false" aria-controls="siegeHeroDialog">
+                  <span class="map-hero-face" aria-hidden="true">J</span><strong>Jason</strong><small>Thread kennel</small><i class="map-hero-resolve" aria-hidden="true"><i></i></i><span class="sr-only" data-map-hero-status>100 resolve. Guarding the thread kennel.</span>
+                </button>
+                <button class="siege-map-hero hero-sam" type="button" data-map-hero="sam" aria-expanded="false" aria-controls="siegeHeroDialog">
+                  <span class="map-hero-face" aria-hidden="true">S</span><strong>Sam</strong><small>Project vault</small><i class="map-hero-resolve" aria-hidden="true"><i></i></i><span class="sr-only" data-map-hero-status>110 resolve. Guarding the project vault.</span>
+                </button>
+                <button class="siege-map-hero hero-andrew" type="button" data-map-hero="andrew" aria-expanded="false" aria-controls="siegeHeroDialog">
+                  <span class="map-hero-face" aria-hidden="true">A</span><strong>Andrew</strong><small>Button cabinet</small><i class="map-hero-resolve" aria-hidden="true"><i></i></i><span class="sr-only" data-map-hero-status>90 resolve. Guarding the button cabinet.</span>
+                </button>
+                <button class="siege-map-hero hero-tibo" type="button" data-map-hero="tibo" aria-expanded="false" aria-controls="siegeHeroDialog">
+                  <span class="map-hero-face" aria-hidden="true">T</span><strong>Tibo</strong><small>Emergency backup</small><i class="map-hero-resolve" aria-hidden="true"><i></i></i><span class="sr-only" data-map-hero-status>95 resolve. Emergency backup guard.</span>
+                </button>
+              </div>
+              <section id="siegeHeroDialog" class="siege-map-dialog" role="dialog" aria-modal="false" aria-labelledby="siegeHeroDialogTitle" aria-describedby="siegeHeroDialogCopy siegeHeroDialogStatus siegeSquadDisclaimer" hidden>
+                <button id="siegeHeroDialogClose" class="siege-map-dialog-close" type="button" aria-label="Close squad dialogue">&times;</button>
+                <span class="kicker">LAST LINE OF DEFENSE</span>
+                <h3 id="siegeHeroDialogTitle" tabindex="-1">Sam</h3>
+                <p id="siegeHeroDialogCopy">The office has reached a perfectly normal leadership situation.</p>
+                <p id="siegeHeroDialogStatus">110 resolve. Guarding the project vault.</p>
+                <button id="siegeHeroDialogAction" type="button">Use rally</button>
+              </section>
+              <div id="siegeJasonRunner" class="siege-jason-runner" hidden aria-hidden="true"><span>J</span><small>Jason</small></div>
+              <div class="siege-lane-labels" aria-hidden="true"><span>DOG LANE</span><span>PROJECT LANE</span><span>BUTTON LANE</span></div>
+            </section>
+          </div>
+
+          <aside class="siege-sidebar">
+            <div class="siege-cage-panel">
+              <span class="kicker">CAPTURED PROFESSIONALS</span>
+              <div id="goblinCage" class="goblin-cage"><span class="empty-cage">The cage is offensively empty.</span></div>
+            </div>
+            <div id="towerTray" class="tower-tray" role="group" aria-label="Tower palette">
+              <span class="kicker">TEN COMPLIANCE-ISH DEFENSES</span>
+              <button type="button" data-tower="zapper"><strong>Rejected Semicolon</strong><small>25 · rapid shame</small></button>
+              <button type="button" data-tower="ballista"><strong>Prompt Ballista</strong><small>40 · asks for clarity</small></button>
+              <button type="button" data-tower="docs"><strong>README Lighthouse</strong><small>55 · slows and reveals</small></button>
+              <button type="button" data-tower="mortar"><strong>Merge Conflict Mortar</strong><small>70 · area disagreement</small></button>
+              <button type="button" data-tower="fan"><strong>Context Window Fan</strong><small>60 · blows scope backward</small></button>
+              <button type="button" data-tower="duck"><strong>Rubber Duck Oracle</strong><small>65 · senior-level pecking</small></button>
+              <button type="button" data-tower="captcha"><strong>CAPTCHA Catapult</strong><small>75 · select every goblin</small></button>
+              <button type="button" data-tower="coffee"><strong>Production Coffee</strong><small>85 · support beverage</small></button>
+              <button type="button" data-tower="termsWall"><strong>Terms &amp; Conditions</strong><small>30 · lane wall</small></button>
+              <button type="button" data-tower="rateGate"><strong>Rate-Limit Gate</strong><small>50 · returns every third goblin</small></button>
+            </div>
+
+            <section class="siege-automation-panel" aria-labelledby="siegeAutomationTitle">
+              <span id="siegeAutomationTitle" class="kicker">CONSENSUAL OFFICE AUTOMATION</span>
+              <div class="siege-automation-actions" role="group" aria-label="Automatic defense controls">
+                <button id="siegeAutoMerge" type="button" aria-pressed="false">Auto-merge: off</button>
+                <button id="siegeAutoUpgrade" type="button" aria-pressed="false">Auto-upgrade: off · spends tokens</button>
+              </div>
+              <p id="siegeAutomationStatus" role="status" aria-live="polite" aria-atomic="true">Manual tower paperwork. Sam is quietly judging.</p>
+            </section>
+
+            <section id="siegeSamSuggestion" class="siege-sam-suggestion" aria-labelledby="siegeSamSuggestionTitle" hidden>
+              <span class="siege-sam-badge" aria-hidden="true">S</span>
+              <div>
+                <strong id="siegeSamSuggestionTitle">Sam's build memo</strong>
+                <p id="siegeSamSuggestionText" aria-live="polite" aria-atomic="true">Start with a Rejected Semicolon near the busiest lane.</p>
+              </div>
+              <button id="siegeShowSuggestion" type="button" aria-controls="siegeGrid towerTray">Show Sam's square</button>
+            </section>
+
+            <section id="siegeTowerInspector" class="siege-tower-inspector" aria-labelledby="siegeInspectorName" hidden>
+              <span class="kicker">SELECTED DEFENSE</span>
+              <strong id="siegeInspectorName">No defense selected</strong>
+              <p id="siegeInspectorStats">Choose a built defense to inspect its paperwork.</p>
+              <div class="siege-inspector-actions">
+                <button id="siegeUpgrade" type="button">Upgrade</button>
+                <button id="siegeMerge" type="button">Merge twin</button>
+                <button id="siegeSell" type="button">Sell for snacks</button>
+                <button id="siegeCancelMerge" type="button" hidden>Cancel merge</button>
+              </div>
+            </section>
+
+            <div class="siege-control-stack">
+              <button id="siegeNextWave" class="siege-advance" type="button" hidden>Start next wave</button>
+              <button id="siegeReview" class="siege-review" type="button">Manual review nearest goblin</button>
+              <button id="siegeAdvance" class="siege-advance" type="button" hidden>Advance chaos one turn</button>
+              <button id="siegeSkipFinale" class="siege-skip" type="button">Executive jump to wave 100</button>
+            </div>
+            <p id="siegeThreatSummary" class="siege-threat-summary" role="status" aria-live="polite" aria-atomic="true">No active goblins. Suspicious.</p>
+            <p id="siegeInstructions" class="siege-tip">Choose a defense, then a grid square. Walls go on lanes. Arrow keys move between cells; Enter places or inspects. Click a squad member for dialogue and abilities. Automation only rearranges defenses during intermissions.</p>
+          </aside>
+        </div>
+
+        <div id="siegeResult" class="siege-result" role="dialog" aria-modal="true" aria-labelledby="siegeResultTitle" aria-describedby="siegeResultCopy" hidden>
+          <span class="siege-result-goblin" aria-hidden="true">♜</span>
+          <h2 id="siegeResultTitle" tabindex="-1">The goblins have formed a committee</h2>
+          <p id="siegeResultCopy">Minutes will be circulated in three to five business moons.</p>
+          <div>
+            <button id="siegeRestart" class="dialog-secondary" type="button">Demand a recount</button>
+            <button id="siegeRestore" class="dialog-primary" type="button">Restore extremely local backup</button>
+          </div>
+        </div>
+        <p id="siegeAnnouncer" class="sr-only" aria-live="polite" aria-atomic="true"></p>
+        <p id="siegeAlert" class="sr-only" aria-live="assertive" aria-atomic="true"></p>
+      </div>
+    </dialog>
+
+    <div id="toastRegion" class="toast-region" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="pawLayer" class="paw-layer" aria-hidden="true"></div>
+    <div id="particleLayer" class="particle-layer" aria-hidden="true"></div>
+
+    <script defer src="./app.js"></script>
+    <script defer src="./thread-arcade.js"></script>
+    <script defer src="./project-lab.js"></script>
+    <script defer src="./goblin-campaign.js"></script>
+    <script defer src="./goblin-siege.js"></script>
+  </body>
+</html>
