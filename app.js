@@ -1576,43 +1576,4 @@ window.UnstableCore = Object.freeze({
   appShell,
 });
 
-// If the page stays calm, the goblins invite themselves in once after 3–10 seconds.
-const GOBLIN_AUTO_START_MIN_MS = 3000;
-const GOBLIN_AUTO_START_MAX_MS = 10000;
-let goblinAutoStartTimer = 0;
-
-function cancelGoblinAutoStart() {
-  if (!goblinAutoStartTimer) return;
-  window.clearTimeout(goblinAutoStartTimer);
-  goblinAutoStartTimer = 0;
-}
-
-function canAutoStartGoblinSiege() {
-  const focused = document.activeElement;
-  const editing = focused?.matches?.("input, textarea, select, [contenteditable]:not([contenteditable='false'])");
-  return (
-    typeof window.UnstableGoblin?.open === "function"
-    && document.visibilityState === "visible"
-    && !editing
-    && !document.querySelector("dialog[open]")
-    && fallingSky.hidden
-    && !appShell.inert
-    && appShell.getAttribute("aria-hidden") !== "true"
-    && !appShell.matches(".is-falling, .is-minimized")
-    && !document.body.classList.contains("goblin-siege-active")
-  );
-}
-
-function armGoblinAutoStart() {
-  const delay = Math.floor(random(GOBLIN_AUTO_START_MIN_MS, GOBLIN_AUTO_START_MAX_MS + 1));
-  goblinAutoStartTimer = window.setTimeout(() => {
-    goblinAutoStartTimer = 0;
-    if (canAutoStartGoblinSiege()) window.UnstableGoblin.open();
-  }, delay);
-}
-
-window.addEventListener("unstable:goblin-open", cancelGoblinAutoStart, { once: true });
-window.addEventListener("pagehide", cancelGoblinAutoStart, { once: true });
-armGoblinAutoStart();
-
 showToast("UnstableAI is awake.", "All buttons have been counted. One immediately ran away.", "✦", 4200);

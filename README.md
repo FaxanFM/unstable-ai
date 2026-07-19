@@ -1,13 +1,13 @@
 # UnstableAI
 
-An unofficial, consequence-free AI-interface parody full of runaway thread dogs, quantum model buttons, falling updates, celestial projects, fictional profile chaos, and Plugipedia. If the page stays idle, the goblin tower-defense campaign invites itself in once after a random 3–10 seconds.
+An unofficial, consequence-free AI-interface parody full of runaway thread dogs, quantum model buttons, falling updates, celestial projects, fictional profile chaos, and Plugipedia. The website never launches Goblin Battle by itself; once you open the battle, wave one auto-starts after a random 3–10 second setup window.
 
 The new local arcade adds:
 
 - Brain Scoop, where a thread's letters fall down and must be scooped back into an AI brain.
 - Button Therapy and Specificity Court, because opening a thread should never simply open a thread.
 - Four distinct Project Lab anomalies with exactly zero deliverables.
-- A 100-wave goblin tower-defense campaign with ten chapters, lane walls, ten defenses, safe intermission auto-merging and auto-upgrading, Sam's first-ten-wave build memos, four clickable first-name-only fictional parody heroes with dialogue and Last Stands, and a packetized 1,000-goblin finale that still restores everything afterward.
+- A 100-wave goblin tower-defense campaign with auto-waves enabled by default, ten chapters, lane walls, ten defenses, safe intermission auto-merging and auto-upgrading, Sam's first-ten-wave build memos, four clickable first-name-only fictional parody heroes with dialogue and Last Stands, and a packetized 1,000-goblin finale that still restores everything afterward.
 - A session-only Chaos Passport whose badges disappear when the tab closes.
 
 For the quickest start, open `index.html` directly in a modern browser.
