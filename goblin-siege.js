@@ -10,6 +10,8 @@
   const MAX_LANE_DEFENSES = 14;
   const SAM_GUIDANCE_WAVES = 10;
   const AUTOMATION_UPGRADE_LIMIT = 4;
+  const BATTLE_AUTO_START_MIN_MS = 3000;
+  const BATTLE_AUTO_START_MAX_MS = 10000;
   const TURN_SECONDS = 0.72;
   const EFFECT_LIMIT = 24;
   const SPEEDS = [1, 2, 4];
@@ -103,7 +105,7 @@
       lastTime: 0,
       frame: 0,
       speed: 1,
-      autoWaves: false,
+      autoWaves: true,
       autoMerge: false,
       autoUpgrade: false,
       automationBusy: false,
@@ -767,8 +769,11 @@
     sessionEpoch += 1;
     state = freshState(sessionEpoch);
     state.runSeed = createRunSeed();
+    const firstWaveDelay = BATTLE_AUTO_START_MIN_MS
+      + (state.runSeed % (BATTLE_AUTO_START_MAX_MS - BATTLE_AUTO_START_MIN_MS + 1));
     state.phase = "opening";
     state.reduced = prefersReducedMotion();
+    state.autoWaves = !state.reduced;
     state.previousFocus = focusableSource(source);
     state.previousView = one("[data-view-panel]:not([hidden])")?.dataset.viewPanel || "home";
     setView("projects", source);
@@ -806,8 +811,11 @@
     guide("Sam", "Build before wave one. The goblins have mistaken confidence for a security badge.");
     refreshSamRecommendation(1, { speak: true });
     toast("One hundred waves have entered the roadmap.", "The fictional squad requests towers, walls, and one legally distinct snack.", "♟", 4800);
-    announce("Goblin campaign ready. Choose a defense and place it on the grid, then start wave one.");
+    announce(state.autoWaves
+      ? `Goblin campaign ready. Auto waves are on. Wave one starts in about ${Math.ceil(firstWaveDelay / 1000)} seconds; place a defense or start it now.`
+      : "Goblin campaign ready in turn mode. Choose a defense, place it on the grid, then start wave one when ready.");
     schedule(() => (firstGridCell() || elements.nextWave)?.focus(), 80);
+    if (state.autoWaves) queueAutomaticWave(firstWaveDelay);
     window.dispatchEvent(new CustomEvent("unstable:goblin-open"));
   }
 
@@ -1224,7 +1232,7 @@
 
   function queueAutomaticWave(delay = 1150) {
     schedule(() => {
-      if (!state.autoWaves || state.phase !== "between") return;
+      if (!state.autoWaves || state.phase !== "between" || !elements.dialog?.open) return;
       if (state.activeMapHero) {
         queueAutomaticWave(700);
         return;
@@ -2782,6 +2790,7 @@
       heroLastLine: true,
       autoMerge: true,
       autoUpgrade: true,
+      autoWavesDefault: true,
     };
     return Object.freeze(facts);
   }
